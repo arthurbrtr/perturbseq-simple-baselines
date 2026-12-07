@@ -1,0 +1,18 @@
+[project]
+name = "perturbseq-evaluation"
+version = "0.1.0"
+description = "Baselines for the prediction of perturbation effects (Norman et al.)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pandas", "scikit-learn", "matplotlib", "anndata", "h5py"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools]
+packages = ["perturbation_eval"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
