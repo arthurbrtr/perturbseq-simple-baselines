@@ -2,6 +2,14 @@
 
 **Main file: [notebooks/01_norman_perturbation_baselines.ipynb](notebooks/01_norman_perturbation_baselines.ipynb)**
 
+## In a nutshell, what I've been able to learn and observe for now
+
+On the CRISPRa Perturb-seq data of Norman et al. (K562 cells, 105 single and 131 double perturbations in my version of the file), **none of my models in fact beats the mean effect of the other perturbations for a gene it has never seen, by a margin that matters**. As a matter of fact, the ridge is slightly worse than the mean (L2 0,0707 against 0,0699 for the mean on the same perturbations, over 20 splits) and does the same with shuffled descriptions of the gene (0,0710)! Changing the description of the gene (co-expression, NMF, effect profile) and the model (I tried many simple ones, ridge, nearest neighbours and extra trees, kernel ridge and reduced rank ridge also tried) gains about 0,0005 at best, and the input gene embeddings of the pretrained models scGPT and Tahoe-x1 (frozen and reduced by a PCA) give no clear gain either.
+
+For doubles, the sum of the two single effects is already strong (median Pearson 0,91, L2 0,064 against 0,143 for no change), but 127 of the 131 pairs are beyond noise, so the sum is a strong baseline but not an exact one. A learned correction on top lowers the L2 below the plain sum in every repeat (0,0623 to 0,0541 on unseen genes, about half of it from the global rescale), it is a small gain. The third question is left for the next versions (I'll update more regularly through gits and pushs)
+
+---
+
 Dear reader,
 
 Here is my first github project. For some context, I am currently studying in the first year of the **Data & AI master at École Polytechnique** (X-HEC), and what I really want to work on now is **AI applied to health and biology, particularly oncology**. While doing some research on topics such as single-cell that I have been discovering notably through calls with alumni working in this field, I've discovered this paper from Ahlmann-Eltze, Huber and Anders in Nature Methods (2025), where they show that deep learning models that predict the effect of gene perturbations **do not yet beat simple linear baselines**. I found that extremely engaging ! and also appealing since the simple approaches that hold up best run on my own laptop!! From the paper I decided to keep one main idea, that **before trusting a model, you should compare it with a very simple baseline** and to try and apply to a dataset they use in the paper (Norman et al. 2019, CRISPRa Perturb-seq in K562 cells) what we've been learning in ML/python/statistical classes to a biological project. 
@@ -21,10 +29,6 @@ Here are the main three questions I've decided to follow after the reading of th
 3. Is there a structure in the effects (per gene, per size of effect, per group of genes) that a model could use, or is what it gains explained by a constant that ignores the perturbation? **Not answered in this first version**, it will be the subject of the next versions (next gits and pushes).
 
 In most sections the order is the same: the question, the model, the constant that ignores the perturbation, the same model with shuffled descriptions, and a reading of the result written after the numbers
-
-## In a nutshell, what I've been able to learn and observe for now
-
-On the CRISPRa Perturb-seq data of Norman et al. (K562 cells, 105 single and 131 double perturbations in my version of the file), **none of my models in fact beats the mean effect of the other perturbations for a gene it has never seen, by a margin that matters**. As a matter of fact, the ridge is slightly worse than the mean (L2 0,0707 against 0,0699 for the mean on the same perturbations, over 20 splits) and does the same with shuffled descriptions of the gene (0,0710)! Changing the description of the gene (co-expression, NMF, effect profile) and the model (I tried many simple ones, ridge, nearest neighbours and extra trees, kernel ridge and reduced rank ridge also tried) gains about 0,0005 at best, and the input gene embeddings of the pretrained models scGPT and Tahoe-x1 (frozen and reduced by a PCA) give no clear gain either. For doubles, the sum of the two single effects is already strong (median Pearson 0,91, L2 0,064 against 0,143 for no change), but 127 of the 131 pairs are beyond noise, so the sum is a strong baseline but not an exact one. A learned correction on top lowers the L2 below the plain sum in every repeat (0,0623 to 0,0541 on unseen genes, about half of it from the global rescale), it is a small gain. The third question is left for the next versions (I'll update more regularly through gits and pushs)
 
 ### My intuitions, and how I applied scientific reasoning to them
 
@@ -110,3 +114,5 @@ To open the notebook: `pip install jupyterlab`.
 ## Credits
 
 The Norman data come from Norman et al. (Science 365, 786–793, 2019, doi 10.1126/science.aax4438) as distributed by scPerturb (Peidli et al., Nature Methods 2024, doi 10.1038/s41592-023-02144-y; the harmonised files are on Zenodo, doi 10.5281/zenodo.7041849, under a CC BY 4.0 licence). The baseline design follows Ahlmann-Eltze, Huber and Anders (Nature Methods 22, 1657–1661, 2025, doi 10.1038/s41592-025-02772-6). The pretrained gene embeddings come from the scGPT whole human checkpoint of the Bo Wang lab (github.com/bowang-lab/scGPT, MIT licence) and from the 70 million parameter Tahoe-x1 model of Tahoe (huggingface.co/tahoebio/Tahoe-x1, Apache 2.0 licence).
+
+The code of this repository is under the MIT licence (see LICENSE). The data and the pretrained models keep their own licences, given above.
