@@ -5,7 +5,7 @@ import numpy as np
 
 from perturbation_eval.pipeline import effect_table, normalize_log1p, parse_targets
 
-PATH = str(Path(__file__).resolve().parents[2] / "data" / "norman" / "NormanWeissman2019_filtered.h5ad")
+PATH = str(Path(__file__).resolve().parents[3] / "data" / "norman" / "NormanWeissman2019_filtered.h5ad")
 PERTURBATION_COLUMN = "perturbation"
 CONTROL_LABEL = "control"
 SEPARATOR = "_"

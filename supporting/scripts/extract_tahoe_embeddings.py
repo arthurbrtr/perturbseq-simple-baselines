@@ -12,7 +12,7 @@ from perturbation_eval.tahoe import (
     to_symbols,
 )
 
-FOLDER = Path(__file__).resolve().parents[2] / "data" / "tahoe-x1"
+FOLDER = Path(__file__).resolve().parents[3] / "data" / "tahoe-x1"
 N_COMPONENTS = 50
 
 

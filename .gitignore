@@ -5,7 +5,7 @@ data/
 *.npz
 *.pq
 *.safetensors
-results/parts/
+supporting/results/parts/
 .venv/
 __pycache__/
 .pytest_cache/

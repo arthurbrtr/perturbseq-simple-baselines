@@ -4,7 +4,7 @@ import numpy as np
 
 from perturbation_eval.pretrained import read_gene_embedding, reduce
 
-FOLDER = Path(__file__).resolve().parents[2] / "data" / "scgpt"
+FOLDER = Path(__file__).resolve().parents[3] / "data" / "scgpt"
 N_COMPONENTS = 50
 
 
